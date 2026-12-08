@@ -64,6 +64,23 @@ body {
   overflow-x: hidden;
 }
 
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 *:focus-visible {
   outline: 2px solid var(--ca-primary);
   outline-offset: 2px;

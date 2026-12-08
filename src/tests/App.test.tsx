@@ -44,6 +44,8 @@ describe('CivicAssist AI V2.0 Minimal 3-Service UI & Navigation', () => {
     render(<App />);
 
     const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
+    const bottomNav = screen.getByRole('navigation', { name: 'Bottom Navigation' });
+    expect(within(bottomNav).getAllByRole('link')).toHaveLength(5);
 
     fireEvent.click(within(primaryNav).getByRole('link', { name: 'ప్రభుత్వ పథకాలు' }));
     expect(await screen.findByText('పి.ఎం. కిసాన్ సమ్మాన్ నిధి', {}, { timeout: 5000 })).toBeInTheDocument();

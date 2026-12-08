@@ -39,27 +39,27 @@ export const HomePage: React.FC = () => {
   ] as const;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Clean Pastel Welcome Banner matching screenshot */}
       <section
         aria-labelledby="hero-title"
-        className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-[#EEF2FF] via-[#F0F9FF] to-[#ECFEFF] px-6 py-5"
+        className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-[#EEF2FF] via-[#F0F9FF] to-[#ECFEFF] px-4 py-4 sm:px-6 sm:py-5"
       >
         <div className="flex items-center gap-2">
           <Sparkles size={18} className="shrink-0 text-[#06B6D4]" aria-hidden="true" />
-          <h1 id="hero-title" className="text-lg sm:text-xl font-bold text-[#111827]">
+          <h1 id="hero-title" className="text-base sm:text-xl font-bold text-[#111827]">
             {t('home:hero.welcome')}
           </h1>
         </div>
-        <p className="mt-1 text-sm sm:text-base text-[#64748B]">{t('home:hero.subtitle')}</p>
+        <p className="mt-1 text-xs sm:text-base text-[#64748B]">{t('home:hero.subtitle')}</p>
       </section>
 
-      {/* ONLY 3 Primary Service Cards — minimal 3-column grid */}
+      {/* ONLY 3 Primary Service Cards — minimal responsive grid */}
       <section aria-labelledby="primary-services-heading">
         <h2 id="primary-services-heading" className="sr-only">
           {t('home:primaryServicesTitle')}
         </h2>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-3">
           {threeServices.map((svc) => (
             <Card
               key={svc.key}
@@ -89,7 +89,7 @@ export const HomePage: React.FC = () => {
           <h2 id="popular-heading" className="text-sm font-bold uppercase tracking-wider text-[#64748B]">
             {t('home:popularSchemesTitle')}
           </h2>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-3">
             {featured.map((item) => (
               <Card
                 key={item.id}

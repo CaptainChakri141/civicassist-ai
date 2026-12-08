@@ -45,7 +45,7 @@ const AppShell: React.FC = () => {
   const { theme, setTheme, fontSize, setFontSize, announceToScreenReader } = useAccessibility();
 
   return (
-    <div className="flex min-h-screen flex-col pb-16 md:pb-6">
+    <div className="flex min-h-screen flex-col pb-24 md:pb-6">
       <Header
         theme={theme}
         setTheme={setTheme}
@@ -54,7 +54,7 @@ const AppShell: React.FC = () => {
         onAnnounce={announceToScreenReader}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 space-y-5">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-3.5 sm:px-6 sm:py-5 space-y-4 sm:space-y-5">
         <DisclaimerBanner />
 
         <Suspense

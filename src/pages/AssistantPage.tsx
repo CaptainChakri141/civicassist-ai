@@ -172,16 +172,16 @@ export const AssistantPage: React.FC = () => {
     <div className="mx-auto max-w-4xl">
       <Card className="overflow-hidden p-0">
         {/* Minimal Chat Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <Sparkles size={18} className="text-[#5A52E6]" aria-hidden="true" />
-            <h1 className="text-base font-bold text-[#111827]">{t('assistant:title')}</h1>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-3.5 py-3 sm:px-5 sm:py-3.5">
           <div className="flex items-center gap-2">
+            <Sparkles size={18} className="shrink-0 text-[#5A52E6]" aria-hidden="true" />
+            <h1 className="text-sm sm:text-base font-bold text-[#111827]">{t('assistant:title')}</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setShowDocPaste((p) => !p)}
-              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#4F46E5] hover:bg-[#EEF2FF] cursor-pointer"
+              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-[#4F46E5] hover:bg-[#EEF2FF] cursor-pointer"
             >
               {t('assistant:docUpload.toggleBtn')}
             </button>
@@ -203,13 +203,13 @@ export const AssistantPage: React.FC = () => {
 
         {/* Optional Paste Notice Drawer */}
         {showDocPaste && (
-          <div className="border-b border-slate-100 bg-slate-50 p-4 space-y-2">
+          <div className="border-b border-slate-100 bg-slate-50 p-3.5 sm:p-4 space-y-2">
             <textarea
               rows={3}
               value={docPasteText}
               onChange={(e) => setDocPasteText(e.target.value)}
               placeholder={t('assistant:docUpload.pastePlaceholder')}
-              className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm"
+              className="w-full rounded-xl border border-slate-200 bg-white p-3 text-base sm:text-sm"
             />
             <div className="flex justify-end gap-2">
               <Button variant="ghost" onClick={() => setShowDocPaste(false)}>
@@ -224,15 +224,15 @@ export const AssistantPage: React.FC = () => {
 
         {/* Active Document Pill */}
         {activeDoc && (
-          <div className="flex items-center justify-between border-b border-indigo-100 bg-[#EEF2FF] px-5 py-2 text-xs font-semibold text-[#4338CA]">
-            <span>
+          <div className="flex items-center justify-between border-b border-indigo-100 bg-[#EEF2FF] px-3.5 py-2 text-xs font-semibold text-[#4338CA] sm:px-5">
+            <span className="truncate pr-2">
               {t('assistant:docUpload.activeDocBadge')}: {activeDoc.fileName}
             </span>
             <button
               type="button"
               onClick={() => setActiveDoc(null)}
               aria-label={t('assistant:docUpload.clearDoc')}
-              className="cursor-pointer"
+              className="shrink-0 cursor-pointer p-1"
             >
               <X size={14} />
             </button>
@@ -240,7 +240,10 @@ export const AssistantPage: React.FC = () => {
         )}
 
         {/* Chat Feed */}
-        <div className="min-h-[340px] max-h-[480px] space-y-3 overflow-y-auto p-5" role="log">
+        <div
+          className="h-[calc(100dvh-340px)] min-h-[250px] max-h-[480px] space-y-3 overflow-y-auto p-3.5 sm:h-[420px] sm:p-5"
+          role="log"
+        >
           <div className="max-w-[85%] rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm text-[#111827]">
             {t('assistant:welcome')}
           </div>
@@ -314,13 +317,13 @@ export const AssistantPage: React.FC = () => {
 
         {/* Suggestion Chips */}
         {messages.length === 0 && (
-          <div className="flex flex-wrap gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-3">
+          <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 bg-slate-50/70 px-3.5 py-2.5 no-scrollbar sm:flex-wrap sm:px-5 sm:py-3">
             {suggestions.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => void handleAsk(s)}
-                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] hover:border-[#5A52E6] cursor-pointer"
+                className="shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] hover:border-[#5A52E6] cursor-pointer"
               >
                 {s}
               </button>
@@ -334,7 +337,7 @@ export const AssistantPage: React.FC = () => {
             e.preventDefault();
             void handleAsk();
           }}
-          className="flex items-center gap-2 border-t border-slate-100 bg-white px-4 py-3"
+          className="flex items-center gap-1.5 border-t border-slate-100 bg-white px-3 py-2.5 sm:gap-2 sm:px-4 sm:py-3"
         >
           <input
             ref={fileInputRef}
@@ -348,7 +351,7 @@ export const AssistantPage: React.FC = () => {
             onClick={() => fileInputRef.current?.click()}
             aria-label={t('assistant:docUpload.selectFile')}
             title={t('assistant:docUpload.selectFile')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-[#64748B] hover:text-[#4F46E5] cursor-pointer"
+            className="flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-[#64748B] hover:text-[#4F46E5] cursor-pointer"
           >
             <Paperclip size={18} aria-hidden="true" />
           </button>
@@ -358,7 +361,7 @@ export const AssistantPage: React.FC = () => {
               type="button"
               onClick={() => (isListening ? stopListening() : startListening(lang))}
               aria-label={isListening ? t('common:actions.stopListening') : t('common:actions.speak')}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border cursor-pointer ${
+              className={`flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border cursor-pointer ${
                 isListening
                   ? 'border-red-500 bg-red-50 text-red-600'
                   : 'border-slate-200 text-[#64748B] hover:text-[#4F46E5]'
@@ -373,7 +376,7 @@ export const AssistantPage: React.FC = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t('assistant:placeholder')}
-            className="h-10 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none focus:border-[#5A52E6] focus:bg-white"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-base outline-none focus:border-[#5A52E6] focus:bg-white sm:px-3.5 sm:text-sm"
           />
 
           <Button type="submit" variant="primary" disabled={!input.trim() || loading}>

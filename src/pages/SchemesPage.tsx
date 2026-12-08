@@ -435,14 +435,14 @@ export const SchemesPage: React.FC = () => {
                   href={selectedScheme.officialApplicationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5A52E6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#4840D4]"
+                  className="inline-flex w-full sm:w-auto justify-center min-h-[48px] items-center gap-2 rounded-xl bg-[#5A52E6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4840D4]"
                 >
                   <span>{t('schemes:fields.portal')}</span>
                   <ExternalLink size={16} aria-hidden="true" />
                 </a>
               ) : (
-                <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-[#111827]">
-                  <Building2 size={16} className="text-[#4F46E5]" aria-hidden="true" />
+                <div className="inline-flex w-full sm:w-auto min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-[#111827]">
+                  <Building2 size={16} className="shrink-0 text-[#4F46E5]" aria-hidden="true" />
                   <span>
                     {t('schemes:fields.offlineApply')}: {selectedScheme.offlineApplicationLocations}
                   </span>
@@ -520,9 +520,9 @@ export const SchemesPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Search Bar matching screenshot */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
             size={18}
@@ -535,16 +535,24 @@ export const SchemesPage: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('schemes:searchPlaceholder')}
             aria-label={t('schemes:searchPlaceholder')}
-            className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm sm:text-base shadow-xs"
+            className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-base shadow-xs"
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant={showProfile ? 'primary' : 'outline'} onClick={() => setShowProfile((p) => !p)}>
+          <Button
+            variant={showProfile ? 'primary' : 'outline'}
+            onClick={() => setShowProfile((p) => !p)}
+            className="w-full sm:w-auto"
+          >
             <SlidersHorizontal size={16} aria-hidden="true" />
             <span>{t('schemes:profile.toggleBtn')}</span>
           </Button>
           {compareIds.length >= 2 && (
-            <Button variant="secondary" onClick={() => setShowCompareView(true)}>
+            <Button
+              variant="secondary"
+              onClick={() => setShowCompareView(true)}
+              className="w-full sm:w-auto"
+            >
               <Scale size={16} aria-hidden="true" />
               <span>{t('schemes:compare.viewCompareBtn', { count: compareIds.length })}</span>
             </Button>
@@ -714,13 +722,17 @@ export const SchemesPage: React.FC = () => {
       )}
 
       {/* Clean 8-Sector Category Pill Strip */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Categories">
+      <div
+        className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+        role="group"
+        aria-label="Categories"
+      >
         <Filter size={16} className="shrink-0 text-[#64748B]" aria-hidden="true" />
         <button
           type="button"
           onClick={() => setSelectedSector('ALL')}
           aria-pressed={selectedSector === 'ALL'}
-          className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
+          className={`shrink-0 rounded-full px-3.5 py-2 text-xs sm:px-4 sm:py-1.5 sm:text-sm font-semibold transition-colors cursor-pointer ${
             selectedSector === 'ALL'
               ? 'bg-[#5A52E6] text-white'
               : 'border border-slate-200 bg-white text-[#111827] hover:bg-slate-50'
@@ -734,7 +746,7 @@ export const SchemesPage: React.FC = () => {
             type="button"
             onClick={() => setSelectedSector(sec.slug)}
             aria-pressed={selectedSector === sec.slug}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`shrink-0 rounded-full px-3.5 py-2 text-xs sm:px-4 sm:py-1.5 sm:text-sm font-semibold transition-colors cursor-pointer ${
               selectedSector === sec.slug
                 ? 'bg-[#5A52E6] text-white'
                 : 'border border-slate-200 bg-white text-[#111827] hover:bg-slate-50'
@@ -746,7 +758,7 @@ export const SchemesPage: React.FC = () => {
       </div>
 
       {/* Minimal 3-Column Card Grid matching screenshot */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => {
           const ev = evaluations[item.id];
           const secSlug = primarySector(item);

@@ -222,7 +222,7 @@ export const EducationPage: React.FC = () => {
                 href={selectedItem.officialApplicationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5A52E6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#4840D4]"
+                className="inline-flex w-full sm:w-auto justify-center min-h-[48px] items-center gap-2 rounded-xl bg-[#5A52E6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4840D4]"
               >
                 <span>{t('common:actions.openOfficialSite')}</span>
                 <ExternalLink size={16} aria-hidden="true" />
@@ -244,9 +244,9 @@ export const EducationPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Search Bar matching screenshot */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
             size={18}
@@ -259,10 +259,14 @@ export const EducationPage: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('education:searchPlaceholder')}
             aria-label={t('education:searchPlaceholder')}
-            className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm sm:text-base shadow-xs"
+            className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-base shadow-xs"
           />
         </div>
-        <Button variant={showProfile ? 'primary' : 'outline'} onClick={() => setShowProfile((p) => !p)}>
+        <Button
+          variant={showProfile ? 'primary' : 'outline'}
+          onClick={() => setShowProfile((p) => !p)}
+          className="w-full sm:w-auto"
+        >
           <SlidersHorizontal size={16} aria-hidden="true" />
           <span>{t('education:studentProfile.title')}</span>
         </Button>
@@ -352,13 +356,13 @@ export const EducationPage: React.FC = () => {
       )}
 
       {/* Category Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-1 no-scrollbar sm:mx-0 sm:px-0">
         <Filter size={16} className="shrink-0 text-[#64748B]" aria-hidden="true" />
         <button
           type="button"
           onClick={() => setSelectedCategory('ALL')}
           aria-pressed={selectedCategory === 'ALL'}
-          className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold cursor-pointer ${
+          className={`shrink-0 rounded-full px-3.5 py-2 text-xs sm:px-4 sm:py-1.5 sm:text-sm font-semibold cursor-pointer ${
             selectedCategory === 'ALL'
               ? 'bg-[#5A52E6] text-white'
               : 'border border-slate-200 bg-white text-[#111827]'
@@ -372,7 +376,7 @@ export const EducationPage: React.FC = () => {
             type="button"
             onClick={() => setSelectedCategory(cat)}
             aria-pressed={selectedCategory === cat}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold cursor-pointer ${
+            className={`shrink-0 rounded-full px-3.5 py-2 text-xs sm:px-4 sm:py-1.5 sm:text-sm font-semibold cursor-pointer ${
               selectedCategory === cat
                 ? 'bg-[#5A52E6] text-white'
                 : 'border border-slate-200 bg-white text-[#111827]'
@@ -384,7 +388,7 @@ export const EducationPage: React.FC = () => {
       </div>
 
       {/* Minimal 3-Column Card Grid */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => {
           const ev = evaluations[item.id];
           return (

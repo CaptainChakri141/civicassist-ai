@@ -26,9 +26,9 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <Tag
-      className={`rounded-2xl bg-white border border-slate-200/90 p-5 shadow-xs ${
+      className={`rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-xs ${
         interactive
-          ? 'cursor-pointer transition-all hover:border-[#5A52E6]/50 hover:shadow-md'
+          ? 'cursor-pointer transition-all hover:border-[#5A52E6]/50 hover:shadow-md active:scale-[0.99]'
           : ''
       } ${className}`}
       onClick={onClick}

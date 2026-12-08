@@ -69,25 +69,25 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-3 pt-3 sm:px-6">
-      <header className="rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-sm sm:px-6">
+    <div className="mx-auto max-w-6xl px-3 pt-2.5 sm:px-6 sm:pt-3">
+      <header className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-sm sm:px-6 sm:py-3.5">
         {/* Top Row: Brand + Accessibility Controls + Language Select */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-3 no-underline">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5A52E6] to-[#06B6D4] text-white shadow-xs">
-              <Accessibility size={22} aria-hidden="true" />
+        <div className="flex items-center justify-between gap-2">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 no-underline">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5A52E6] to-[#06B6D4] text-white shadow-xs sm:h-10 sm:w-10">
+              <Accessibility size={20} aria-hidden="true" />
             </span>
-            <span className="text-xl font-bold tracking-tight text-[#111827]">
+            <span className="truncate text-base font-bold tracking-tight text-[#111827] sm:text-xl">
               {t('app.name')}
             </span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2.5" aria-label={t('accessibility.settings')}>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5" aria-label={t('accessibility.settings')}>
             {/* Theme Selector */}
             <div
               role="group"
               aria-label="Theme"
-              className="inline-flex items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-50 p-1"
+              className="inline-flex items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-50 p-0.5 sm:p-1"
             >
               {themes.map((th) => (
                 <button
@@ -96,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => setTheme(th.value)}
                   aria-pressed={theme === th.value}
                   aria-label={th.label}
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                  className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors cursor-pointer sm:h-8 sm:w-8 ${
                     theme === th.value
                       ? 'bg-[#5A52E6] text-white shadow-xs'
                       : 'text-[#64748B] hover:text-[#111827]'
@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
               ))}
             </div>
 
-            {/* Font Size Selector */}
+            {/* Font Size Selector (Desktop/Tablet; mobile has full controls in Info/Settings) */}
             <div
               role="group"
               aria-label={t('accessibility.textSize')}
@@ -131,13 +131,13 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Compact Language Dropdown */}
-            <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-              <Languages size={15} className="text-[#64748B]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5">
+              <Languages size={14} className="shrink-0 text-[#64748B]" aria-hidden="true" />
               <select
                 aria-label={t('language.label')}
                 value={currentLang}
                 onChange={(e) => switchLanguage(e.target.value as SupportedLanguage)}
-                className="bg-transparent text-sm font-semibold text-[#111827] outline-none cursor-pointer"
+                className="bg-transparent text-xs font-semibold text-[#111827] outline-none cursor-pointer sm:text-sm"
               >
                 <option value="te">తెలుగు</option>
                 <option value="en">English</option>
@@ -147,10 +147,10 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Bottom Row: Clean Icon+Label Navigation */}
+        {/* Desktop Navigation Bar (Mobile uses uncluttered fixed BottomNav) */}
         <nav
           aria-label="Primary"
-          className="mt-3 flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-2.5"
+          className="mt-3 hidden md:flex items-center gap-2 border-t border-slate-100 pt-2.5"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
