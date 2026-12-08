@@ -1,6 +1,9 @@
 # CivicAssist AI V2.0
 
-**An accessible, multilingual citizen assistance platform bridging the gap between government welfare programmes, educational scholarships, and citizens in Telugu, English, and Hindi.**
+**An accessible, mobile-friendly, multilingual citizen assistance platform bridging the gap between government welfare programmes, educational scholarships, and citizens in Telugu, English, and Hindi.**
+
+- **Live Deployment (GitHub Pages):** https://captainchakri141.github.io/civicassist-ai/
+- **Repository:** https://github.com/CaptainChakri141/civicassist-ai
 
 > [!IMPORTANT]
 > CivicAssist AI is a **citizen guidance platform**, **not** an official government portal. Automated eligibility evaluations and AI explanations are informational only; final eligibility and approvals are determined exclusively by the relevant government authority.
@@ -9,11 +12,11 @@
 
 ## Core Three-Service Architecture (V2.0)
 
-CivicAssist AI V2.0 focuses cleanly on **three primary citizen-facing services**:
+CivicAssist AI V2.0 focuses cleanly on **three primary citizen-facing services** with an uncluttered responsive UI and mobile bottom tab navigation:
 
 1. **Government & Welfare Schemes (`/schemes`)**
-   - Covers 9 welfare categories: Farmer Welfare & Agriculture, Healthcare & Health Insurance, Women & Child Welfare, Senior Citizen Assistance, Housing, Financial & Social Security, Employment & Skill Development, Disability Welfare, and Other Central/State Programmes.
-   - Natural-language search, Central/State/Joint filter, target beneficiary filter, voluntary personalized eligibility evaluation (`Potentially eligible` / `Potentially not eligible` / `More information required` with satisfied/unsatisfied/missing breakdown), side-by-side **Scheme Comparison**, 14-field detail view, official source references, and citizen feedback reporting.
+   - Covers **8 normalized beneficiary sectors** across **36 verified Central & Andhra Pradesh schemes**: Farmers & Agriculture, Education & Students, Housing & Household, Healthcare & Medical, Senior Citizens & Social Security, Women & Child Welfare, Employment & Skills, and Financial Inclusion.
+   - Natural-language search, Central/State/Joint filter, Benefit Type & Application Status filters, voluntary personalized eligibility evaluation (`Potentially eligible` / `Potentially not eligible` / `More information required` with satisfied/unsatisfied/missing breakdown), side-by-side **Scheme Comparison**, PM-KISAN standardized detail view, official source references, and citizen feedback reporting.
 2. **Educational Assistance (`/education`)**
    - Covers School, Intermediate, Diploma, UG, PG, Professional, Merit-Based, Need-Based, and Fee Reimbursement programmes backed by the same centralized knowledge base.
    - Student Profile evaluation, Scholarship Detail Page with verified deadlines (or explicit verification notice), and interactive Required Document Checklist.
@@ -56,7 +59,7 @@ supabase secrets set GEMINI_API_KEY=your-google-gemini-api-key
 
 ## Database Setup & Deployment
 
-1. **Apply PostgreSQL migrations (`0001`–`0003`) & seed data:**
+1. **Apply PostgreSQL migrations (`0001`–`0004`) & seed data:**
    ```bash
    supabase link --project-ref <your-project-ref>
    supabase db push
@@ -76,6 +79,6 @@ supabase secrets set GEMINI_API_KEY=your-google-gemini-api-key
    npm test         # Vitest unit & integration tests
    npm run build    # TypeScript check + Vite production bundle + PWA SW
    ```
-4. **Production Hosting:**
-   - Recommended: **Vercel** or **Netlify** with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` configured, backed by **Supabase**.
-   - `.github/workflows/deploy.yml` supports static preview builds on GitHub Pages.
+4. **Live Hosting & GitHub Pages:**
+   - **Live URL:** https://captainchakri141.github.io/civicassist-ai/ (automatically built & deployed via `.github/workflows/deploy.yml` on pushes to `main`).
+   - Optional Full-Stack Mode: Host on **Vercel**, **Netlify**, or **GitHub Pages** with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` backed by **Supabase**.
