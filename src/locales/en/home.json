@@ -1,0 +1,34 @@
+{
+  "hero": {
+    "welcome": "Welcome to CivicAssist AI",
+    "subtitle": "Discover verified government welfare schemes, educational scholarships, eligibility rules, and document checklists in Telugu, English, and Hindi.",
+    "aiCta": "Ask the Local Language AI Assistant",
+    "aiSub": "Ask questions or upload a government circular (PDF / image) for simple explanations"
+  },
+  "primaryServicesTitle": "Core Citizen Services",
+  "services": {
+    "schemes": {
+      "title": "Government & Welfare Schemes",
+      "desc": "Browse farmer, healthcare, women, senior citizen, housing, and employment schemes; check eligibility and compare."
+    },
+    "education": {
+      "title": "Educational Assistance",
+      "desc": "Discover school, diploma, degree, and professional scholarships with verified deadlines and document checklists."
+    },
+    "assistant": {
+      "title": "Local Language AI Assistant",
+      "desc": "Multi-turn Telugu, English, and Hindi assistant with voice support and integrated document understanding."
+    }
+  },
+  "popularSchemesTitle": "Popular Government Schemes",
+  "popularScholarshipsTitle": "Popular Scholarships",
+  "recentlyVerifiedTitle": "Recently Verified Records",
+  "howItWorksTitle": "How CivicAssist AI Works",
+  "howItWorks": [
+    { "step": "1", "title": "Choose a Service", "desc": "Select Welfare Schemes, Educational Assistance, or ask the AI Assistant directly." },
+    { "step": "2", "title": "Check Rules & Documents", "desc": "Review transparent satisfied/unsatisfied eligibility rules and prepare required documents." },
+    { "step": "3", "title": "Apply on Official Portals", "desc": "Follow verified step-by-step guidance directly to official government websites." }
+  ],
+  "officialSourcesTitle": "Grounded in Official Government Sources",
+  "officialSourcesDesc": "Every scheme and scholarship record displays its responsible department, official source reference, and last verification date."
+}

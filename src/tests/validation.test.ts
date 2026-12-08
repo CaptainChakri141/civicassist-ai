@@ -1,71 +1,71 @@
 import { describe, it, expect } from 'vitest';
-import { sanitizeInput, isValidEmail, isValidPhone, isSafeText } from '../utils/validation';
+import {
+  sanitizeInput,
+  isValidEmail,
+  isValidHttpUrl,
+  isSafeText,
+  validateUploadFile,
+  ALLOWED_DOCUMENT_TYPES,
+  MAX_DOCUMENT_SIZE_BYTES,
+  knowledgeItemInputSchema,
+  validateSchemeVerificationRules,
+} from '../lib/validation';
 
-describe('Input Sanitization & Security Validation', () => {
-  describe('sanitizeInput', () => {
-    it('should escape HTML special characters to prevent XSS', () => {
-      const unsafe = '<script>alert("xss")</script>';
-      const expected = '&lt;script&gt;alert(&quot;xss&quot;)&lt;&#x2F;script&gt;';
-      expect(sanitizeInput(unsafe)).toBe(expected);
-    });
+describe('Security, Input & File Upload Validation', () => {
+  it('escapes HTML characters via sanitizeInput', () => {
+    expect(sanitizeInput('<script>alert("xss")</script>')).toBe(
+      '&lt;script&gt;alert(&quot;xss&quot;)&lt;&#x2F;script&gt;'
+    );
+  });
 
-    it('should handle normal strings without modifying them', () => {
-      expect(sanitizeInput('Hello World')).toBe('Hello World');
-    });
+  it('validates HTTP/HTTPS URLs and emails', () => {
+    expect(isValidHttpUrl('https://pmkisan.gov.in/')).toBe(true);
+    expect(isValidHttpUrl('javascript:alert(1)')).toBe(false);
+    expect(isValidEmail('admin@civicassist.org')).toBe(true);
+    expect(isValidEmail('bad-email')).toBe(false);
+  });
 
-    it('should return empty string for non-string types', () => {
-      expect(sanitizeInput(null as any)).toBe('');
-      expect(sanitizeInput(undefined as any)).toBe('');
+  it('blocks SQL injection and script tags in text', () => {
+    expect(isSafeText('రైతులకు ప్రభుత్వ పథకాలు').isValid).toBe(true);
+    expect(isSafeText('<script>bad()</script>').isValid).toBe(false);
+    expect(isSafeText('SELECT * FROM users').isValid).toBe(false);
+  });
+
+  it('enforces PDF/JPG/PNG file type and 10MB limit', () => {
+    const validPdf = new File(['%PDF'], 'notice.pdf', { type: 'application/pdf' });
+    const badExe = new File(['bin'], 'virus.exe', { type: 'application/x-msdownload' });
+    expect(validateUploadFile(validPdf, ALLOWED_DOCUMENT_TYPES, MAX_DOCUMENT_SIZE_BYTES).valid).toBe(
+      true
+    );
+    expect(validateUploadFile(badExe, ALLOWED_DOCUMENT_TYPES, MAX_DOCUMENT_SIZE_BYTES)).toEqual({
+      valid: false,
+      reason: 'type',
     });
   });
 
-  describe('isValidEmail', () => {
-    it('should approve correct email structures', () => {
-      expect(isValidEmail('citizen@gmail.com')).toBe(true);
-      expect(isValidEmail('support.service@municipality.gov')).toBe(true);
+  it('validates centralized Knowledge Item input schema', () => {
+    const valid = knowledgeItemInputSchema.safeParse({
+      officialSchemeName: 'PM-KISAN',
+      officialSchemeNameTe: 'పి.ఎం. కిసాన్',
+      serviceType: 'welfare_scheme',
+      category: 'farmers_agriculture',
+      governmentLevel: 'central',
+      state: 'All India',
+      department: 'Ministry of Agriculture',
+      description: 'Income support for eligible farmers.',
+      benefits: '₹6,000 per year',
+      officialApplicationUrl: 'https://pmkisan.gov.in/',
+      officialSourceUrl: 'https://pmkisan.gov.in/',
     });
+    expect(valid.success).toBe(true);
 
-    it('should reject malformed email structures', () => {
-      expect(isValidEmail('citizen@gmail')).toBe(false);
-      expect(isValidEmail('citizen.gmail.com')).toBe(false);
-      expect(isValidEmail('')).toBe(false);
+    const checkPlaceholderDate = validateSchemeVerificationRules({
+      verificationStatus: 'verified',
+      applicationMode: 'online',
+      officialApplicationUrl: 'https://pmkisan.gov.in/',
+      officialSourceUrl: 'https://pmkisan.gov.in/',
+      lastVerifiedAt: '2026-04-01',
     });
-  });
-
-  describe('isValidPhone', () => {
-    it('should approve valid phone digits and formats', () => {
-      expect(isValidPhone('1234567890')).toBe(true);
-      expect(isValidPhone('+1 555-019-2831')).toBe(true);
-    });
-
-    it('should reject invalid alphanumeric or too short phones', () => {
-      expect(isValidPhone('123')).toBe(false);
-      expect(isValidPhone('phone-number')).toBe(false);
-    });
-  });
-
-  describe('isSafeText', () => {
-    it('should approve standard safe paragraphs', () => {
-      const res = isSafeText('I would like to report a pothole on Main Street near the bus stop.');
-      expect(res.isValid).toBe(true);
-    });
-
-    it('should block inputs containing script tags', () => {
-      const res = isSafeText('Please help me <script>console.log("hack")</script>');
-      expect(res.isValid).toBe(false);
-      expect(res.error).toContain('malicious');
-    });
-
-    it('should block inputs containing SQL commands', () => {
-      const res = isSafeText('SELECT * FROM Users WHERE id = 1');
-      expect(res.isValid).toBe(false);
-      expect(res.error).toContain('malicious');
-    });
-
-    it('should block empty text submissions', () => {
-      const res = isSafeText('   ');
-      expect(res.isValid).toBe(false);
-      expect(res.error).toContain('cannot be empty');
-    });
+    expect(checkPlaceholderDate.valid).toBe(false);
   });
 });

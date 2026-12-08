@@ -1,124 +1,81 @@
-# CivicAssist AI 🏛️✨
-> **GenAI-powered Citizen Services, Multilingual Assistance, and Smart Civic Dispatch Platform**
+# CivicAssist AI V2.0
 
-[![Vite Build](https://img.shields.io/badge/Vite-v8.1.3-blue.svg?logo=vite)](https://vite.dev/)
-[![React](https://img.shields.io/badge/React-v19.0.0-blue.svg?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-23_Passed-green.svg?logo=vitest)](https://vitest.dev/)
-[![Accessibility](https://img.shields.io/badge/WCAG_AAA-Compliant-success.svg)](https://www.w3.org/WAI/standards-guidelines/wcag/)
+**An accessible, multilingual citizen assistance platform bridging the gap between government welfare programmes, educational scholarships, and citizens in Telugu, English, and Hindi.**
 
-CivicAssist AI is an official municipal citizen support and services platform designed to promote accessibility, digital inclusion, and transparency. Utilizing Generative AI, it helps citizens navigate complex government registries, calculate welfare eligibility, file public issues with auto-dispatch taggers, and translate legalese policies into plain, actionable checklists.
+> [!IMPORTANT]
+> CivicAssist AI is a **citizen guidance platform**, **not** an official government portal. Automated eligibility evaluations and AI explanations are informational only; final eligibility and approvals are determined exclusively by the relevant government authority.
 
 ---
 
-## 🔗 Live Deployments
+## Core Three-Service Architecture (V2.0)
 
-* **Live Application:** [https://CaptainChakri141.github.io/civicassist-ai/](https://CaptainChakri141.github.io/civicassist-ai/)
-* **GitHub Repository:** [https://github.com/CaptainChakri141/civicassist-ai](https://github.com/CaptainChakri141/civicassist-ai)
+CivicAssist AI V2.0 focuses cleanly on **three primary citizen-facing services**:
 
----
+1. **Government & Welfare Schemes (`/schemes`)**
+   - Covers 9 welfare categories: Farmer Welfare & Agriculture, Healthcare & Health Insurance, Women & Child Welfare, Senior Citizen Assistance, Housing, Financial & Social Security, Employment & Skill Development, Disability Welfare, and Other Central/State Programmes.
+   - Natural-language search, Central/State/Joint filter, target beneficiary filter, voluntary personalized eligibility evaluation (`Potentially eligible` / `Potentially not eligible` / `More information required` with satisfied/unsatisfied/missing breakdown), side-by-side **Scheme Comparison**, 14-field detail view, official source references, and citizen feedback reporting.
+2. **Educational Assistance (`/education`)**
+   - Covers School, Intermediate, Diploma, UG, PG, Professional, Merit-Based, Need-Based, and Fee Reimbursement programmes backed by the same centralized knowledge base.
+   - Student Profile evaluation, Scholarship Detail Page with verified deadlines (or explicit verification notice), and interactive Required Document Checklist.
+3. **Local Language AI Assistant (`/assistant`)**
+   - Multi-turn conversational RAG assistant in **Telugu (`te-IN`, default)**, **English (`en-IN`)**, and expandable **Hindi (`hi-IN`)**, preserving context across turns and language switches.
+   - Optional Web Speech voice input & text-to-speech playback with full text fallbacks.
+   - **Integrated Document Understanding** inside the assistant: upload PDF, JPG, or PNG government notices/circulars (or paste text), extract eligibility/documents/dates/steps with citations, and ask follow-up questions.
 
-## 🌟 Core Modules
-
-### 1. Intelligent AI Companion
-* **Multi-Turn Context:** Discuss bylaws, eligibility requirements, or city regulations with a persistent chat memory companion.
-* **Speech Integration:** Includes custom Speech-to-Text (STT) for typing with your voice and Text-to-Speech (TTS) for reading AI answers aloud (skipping Markdown syntax for clean speech).
-* **Deep Linking:** Generates quick deep-link shortcut buttons that navigate users directly to the specific service calculator.
-
-### 2. Services Registry & Eligibility Calculator
-* **Program Filtering:** Search and filter municipal services by category (Welfare, Utilities, Business licensing, Green Rebates).
-* **Criteria Scoring:** Dynamically checks eligibility criteria (Age limits, Income thresholds, Homeownership requirements).
-* **Dynamic Checklist:** Outputs a personalized checkout list of standard and conditional documentation (such as pay stubs for low-income, deed titles, or certified engineering invoices).
-
-### 3. Public Issue Reporter
-* **AI Auto-Categorizer:** Type a report description (e.g. *"Pothole near central park"*), and the AI automatically tags the category, assigns the department, flags the priority, and forecasts estimated resolution time.
-* **XSS Sanitization:** Sanitizes all input fields before submission to block scripting attacks.
-
-### 4. Live Dispatch Tracker
-* **Pipeline Nodes:** Follow ticket dispatch progress from `Submitted` ➜ `In Review` ➜ `Dispatched` ➜ `Resolved`.
-* **State Simulation:** Toggle dispatch advances manually to evaluate pipeline visual adjustments in real-time.
-
-### 5. Legalese Document Simplifier
-* **Plain Language Engine:** Translates complex regulations (like bylaws or matching grants) into tabbed visual lists:
-  1. **TL;DR Summary** (with voice narration support).
-  2. **Action Items** (numbered sequential steps).
-  3. **Deadlines** (extracted calendar targets).
-  4. **Document Requirements**.
+### Protected Administrative Console (`/admin`)
+- Role-based access (`reviewer` / `administrator`) via Supabase Auth & RLS.
+- Add/edit scheme & scholarship records in the centralized knowledge base, verify official sources, mark outdated entries, review citizen feedback, monitor `ai_error_logs`, and inspect append-only `audit_logs`.
 
 ---
 
-## 🎯 AI Code Submission Evaluation Matrix
+## Tech Stack & Project Structure
 
-This repository is optimized to achieve peak scores against the 6 evaluator parameters:
-
-| Parameter | Optimization Implementation | Impact / Benefit | Associated Files |
-| :--- | :--- | :--- | :--- |
-| **1. Code Quality** | • Split TypeScript interface/type imports from component value imports.<br>• Cleaned all `any` casts, variables, and arguments from hook handlers.<br>• Used modular React patterns with single-responsibility custom hooks. | • Avoids runtime build/parse errors under dev compilers.<br>• Prevents loose type bugs; ensures strict static checking. | • `src/components/Header.tsx`<br>• `src/App.tsx`<br>• `src/hooks/useSpeech.ts`<br>• `src/hooks/useGenAI.ts` |
-| **2. Security** | • Sanitized all HTML character markers (`<`, `>`, `&`, `"`, `'`, `/`).<br>• Enforced validation rules (email formats, phone checks, input lengths).<br>• Strictly block script injection sequences and SQL keywords.<br>• Safely isolated environment parameters (Gemini API Key). | • Eliminates cross-site scripting (XSS) risks.<br>• Protects backend databases from standard injection queries.<br>• Prevents leakage of private cloud keys in bundles. | • `src/utils/validation.ts`<br>• `src/utils/aiEngine.ts`<br>• `src/components/IssueReporter.tsx` |
-| **3. Efficiency** | • Wrapped event handler functions in `useCallback`.<br>• Used `useMemo` for filtering list queries and computing status statistics.<br>• Set up passive DOM event observers for speech synthesized output cleanup. | • Minimizes component re-renders during app state transitions.<br>• Reduces computational latency on registry search filters.<br>• Avoids memory leaks on page navigation. | • `src/App.tsx`<br>• `src/components/ServicesPortal.tsx`<br>• `src/components/IssueTracker.tsx` |
-| **4. Testing** | • Implemented 23 comprehensive unit and integration tests under Vitest.<br>• Tested input validation regex limits and safety classification boundaries.<br>• Validated component mounting routines, tab selection switches, and chat states. | • Ensures 100% codebase integrity and regression defense.<br>• Guarantees that updates compile correctly and render flawlessly. | • `src/tests/validation.test.ts`<br>• `src/tests/aiEngine.test.ts`<br>• `src/tests/App.test.tsx`<br>• `src/tests/AIChat.test.tsx` |
-| **5. Accessibility** | • Developed custom hooks for theme selectors and text scaling overrides.<br>• Set up screen reader announcer regions to speak state transitions.<br>• Configured TTS voice readouts and STT voice dictation hooks. | • Matches Web Content Accessibility Guidelines (WCAG AAA).<br>• Empowers visually or vocally challenged citizens to use the app. | • `src/hooks/useAccessibility.ts`<br>• `src/hooks/useSpeech.ts` |
-| **6. Problem Alignment** | • Built GenAI-guided service databases and document checklist matching.<br>• Formulated an incident tracker showing dispatch workflows.<br>• Engineered a legalese policy simplifier breaking down rules.<br>• Embedded multilingual translations (EN, ES, FR, HI). | • Simplifies complex administrative tasks for local citizens.<br>• Directly addresses welfare support, energy rebates, and public works. | • `src/components/ServicesPortal.tsx`<br>• `src/components/DocumentSimplifier.tsx`<br>• `src/components/IssueReporter.tsx` |
+- **Frontend:** React 19, TypeScript (`strict`), Vite 8, Tailwind CSS v4, React Router, `i18next` + `react-i18next`, Zod, Lucide React, `vite-plugin-pwa`.
+- **Backend:** Supabase (PostgreSQL, Auth, Private Storage, Deno Edge Functions `ai-assistant`, `document-simplifier`, `admin-actions`).
+- **Testing:** Vitest + React Testing Library + Playwright E2E.
 
 ---
 
-## ♿ Digital Accessibility Standards (WCAG Compliance)
+## Environment Configuration
 
-Built for digital inclusion from the ground up:
-* **Semantic HTML:** Implements strict layout structures utilizing `<header>`, `<main>`, `<nav>`, `<article>`, `<section>`, and `<footer>` landmarks.
-* **Theme Adaptability:** Integrated controls for Light Mode, Dark Mode (soft HSL dark palette), and High Contrast Mode (AAA Accessible pure black/white contrast with yellow focus overrides).
-* **Text Scaling:** Custom scale indicators (`A-` / `A` / `A+` / `A++`) resizing typography scaling dynamically.
-* **Keyboard Navigation:** High-visibility outlines (`focus-visible`) and complete keyboard tab indices for all button and input panels.
-* **Aria Announcer:** Programmed an invisible live announcer hook tracking route, language, and event changes to read them out to screen readers.
-
----
-
-## 🛠️ Tech Stack & Dependencies
-
-* **Framework:** React 19 + TypeScript + Vite
-* **Design & Styling:** Vanilla HSL CSS variables, custom micro-animations, responsive layout grids
-* **Icons:** `lucide-react`
-* **Compilers & Linters:** `typescript`, `vite-plugin-react`, `oxlint`
-* **Tests:** `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`
-
----
-
-## 🧪 Testing Report
-
-All **23 unit and integration tests** pass successfully:
+Copy `.env.example` to `.env.local`:
 
 ```bash
-> hackathon@0.0.0 test
-> vitest run
-
- RUN  v4.1.10 C:/Users/capta/Downloads/hackathon
-
- ✓ src/tests/validation.test.ts (11 tests) 5ms
- ✓ src/tests/aiEngine.test.ts (7 tests) 5ms
- ✓ src/tests/AIChat.test.tsx (3 tests) 194ms
- ✓ src/tests/App.test.tsx (2 tests) 220ms
-
- Test Files  4 passed (4)
-      Tests  23 passed (23)
-   Start at  11:40:40
-   Duration  2.39s (transform 325ms, setup 297ms, import 616ms, tests 424ms, environment 2.70s)
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+VITE_APP_ENV=development
 ```
 
-To run the test suite locally:
+Set the LLM API key **exclusively on the server** inside Supabase Edge Function secrets (never prefix with `VITE_`):
+
 ```bash
-npm run test
+supabase secrets set GEMINI_API_KEY=your-google-gemini-api-key
 ```
 
 ---
 
-## 🚀 Running Locally
+## Database Setup & Deployment
 
-1. Clone the repository and install dependencies:
+1. **Apply PostgreSQL migrations (`0001`–`0003`) & seed data:**
+   ```bash
+   supabase link --project-ref <your-project-ref>
+   supabase db push
+   supabase db execute --file supabase/seed/knowledge_base_seed.sql
+   ```
+2. **Deploy Edge Functions:**
+   ```bash
+   supabase functions deploy ai-assistant
+   supabase functions deploy document-simplifier
+   supabase functions deploy admin-actions
+   ```
+3. **Local Development & Verification:**
    ```bash
    npm install
+   npm run dev      # http://127.0.0.1:5173
+   npm run lint     # oxlint
+   npm test         # Vitest unit & integration tests
+   npm run build    # TypeScript check + Vite production bundle + PWA SW
    ```
-2. Start the local server:
-   ```bash
-   npm run dev
-   ```
-3. Open `http://localhost:5173/` in your browser.
+4. **Production Hosting:**
+   - Recommended: **Vercel** or **Netlify** with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` configured, backed by **Supabase**.
+   - `.github/workflows/deploy.yml` supports static preview builds on GitHub Pages.

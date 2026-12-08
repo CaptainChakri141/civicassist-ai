@@ -1,0 +1,110 @@
+{
+  "title": "Government & Welfare Schemes",
+  "subtitle": "Verified Central and Andhra Pradesh schemes across 8 citizen sectors: agriculture, education, housing, healthcare, pensions, women & child, employment, and financial inclusion.",
+  "disclaimer": "Guidance notice: Automated eligibility results are informational only and never represent an official government eligibility decision.",
+  "searchPlaceholder": "Search by scheme name or describe your need (e.g., farmer, scholarship, health, pension, MUDRA)...",
+  "filters": {
+    "allCategories": "All 8 Sectors",
+    "govLevelAll": "Central & State",
+    "central": "Central Government",
+    "state": "State Government (AP)",
+    "joint": "Joint Central/State",
+    "beneficiaryAll": "All Beneficiaries",
+    "benefitTypeAll": "All Benefit Types",
+    "appStatusAll": "All Statuses",
+    "stateAll": "All India & AP"
+  },
+  "categories": {
+    "farmers_agriculture": "Farmers & Agriculture",
+    "education_students": "Education & Students",
+    "housing_household": "Housing & Household",
+    "healthcare_medical": "Healthcare & Medical",
+    "senior_social_security": "Senior Citizens & Pensions",
+    "women_child": "Women & Child Welfare",
+    "employment_skills": "Employment & Skills",
+    "financial_inclusion": "Financial Inclusion"
+  },
+  "benefitTypes": {
+    "direct_cash_assistance": "Direct Cash Support",
+    "scholarship": "Scholarship",
+    "fee_reimbursement": "Fee Reimbursement",
+    "pension": "Pension",
+    "insurance": "Insurance Cover",
+    "subsidy": "Subsidy",
+    "institutional_loan": "Bank Loan (Repayable)",
+    "employment_guarantee": "Wage Employment",
+    "in_kind_benefit": "In-Kind / Ration / Service",
+    "skill_training": "Skill Training",
+    "savings_scheme": "Savings Deposit Scheme"
+  },
+  "appStatuses": {
+    "ongoing": "Ongoing",
+    "application_window_open": "Window Open",
+    "application_window_closed": "Window Closed",
+    "seasonal_application": "Seasonal Cycle",
+    "institution_based": "Via Institution",
+    "offline_registration": "Offline Registration",
+    "to_be_announced": "To Be Announced",
+    "not_applicable": "Not Applicable",
+    "requires_confirmation": "Verify on Portal"
+  },
+  "profile": {
+    "toggleBtn": "Personalized Match & Eligibility Checker",
+    "title": "Check Eligibility with Your Circumstances (Optional)",
+    "privacyNote": "We never collect Aadhaar numbers, bank details, or passwords.",
+    "state": "State",
+    "district": "District",
+    "age": "Age",
+    "occupation": "Occupation",
+    "income": "Annual Household Income (₹)",
+    "gender": "Gender",
+    "riceCard": "Hold AP Rice / BPL Ration Card",
+    "landholding": "Own or cultivate agricultural land",
+    "evaluateBtn": "Evaluate Eligibility"
+  },
+  "outcomes": {
+    "potentially_eligible": "Potentially eligible",
+    "potentially_not_eligible": "Potentially not eligible",
+    "more_info_required": "More information required",
+    "satisfied": "Satisfied Conditions",
+    "unsatisfied": "Unsatisfied Conditions",
+    "missing": "Missing Information"
+  },
+  "compare": {
+    "title": "Scheme Comparison",
+    "addBtn": "Compare",
+    "addedBtn": "Added to Compare",
+    "viewCompareBtn": "Compare Selected ({{count}})",
+    "clearCompare": "Clear Comparison",
+    "needTwo": "Select at least 2 schemes to compare side by side."
+  },
+  "fields": {
+    "department": "Responsible Department",
+    "govLevel": "Government Level",
+    "beneficiaries": "Target Beneficiaries",
+    "benefits": "Benefits",
+    "benefitType": "Benefit Category",
+    "eligibility": "Eligibility Conditions",
+    "exclusions": "Key Exclusions",
+    "income": "Income Requirements",
+    "documents": "Required Documents",
+    "procedure": "Application Procedure",
+    "deadline": "Application Deadline",
+    "appStatus": "Application Status",
+    "noDeadline": "Ongoing / Verify exact cycle on official portal",
+    "portal": "Official Application Portal",
+    "guidelines": "Official Guidelines",
+    "tracking": "Application / Beneficiary Tracking",
+    "sources": "Additional Official References",
+    "offlineApply": "Offline / Local Registration",
+    "helpline": "Official Helpline",
+    "verifiedAt": "Last Verification Date",
+    "status": "Verification Status"
+  },
+  "feedback": {
+    "title": "Report Outdated Info or Share Feedback",
+    "placeholder": "Let administrators know if a link is broken or rules changed...",
+    "submit": "Send Feedback",
+    "thanks": "Thank you! Feedback recorded for review."
+  }
+}

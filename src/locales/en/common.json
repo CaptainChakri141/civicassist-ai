@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "CivicAssist AI",
+    "version": "V2.0",
+    "tagline": "Citizen Welfare & Educational Assistance Platform",
+    "disclaimerTitle": "Important Notice",
+    "disclaimerText": "CivicAssist AI is NOT an official government website. Information and automated eligibility checks provide structured guidance only; final eligibility and approvals are determined solely by the respective government authority."
+  },
+  "nav": {
+    "home": "Home",
+    "schemes": "Welfare Schemes",
+    "education": "Education",
+    "assistant": "AI Assistant",
+    "about": "About & Settings",
+    "admin": "Admin Console"
+  },
+  "actions": {
+    "speak": "Speak",
+    "stopListening": "Stop",
+    "listen": "Read Aloud",
+    "submit": "Submit",
+    "back": "Back",
+    "clear": "New Chat",
+    "search": "Search",
+    "viewDetails": "View Details",
+    "openOfficialSite": "Open Official Portal",
+    "compare": "Compare",
+    "remove": "Remove",
+    "save": "Save"
+  },
+  "language": {
+    "label": "Language",
+    "te": "తెలుగు",
+    "en": "English",
+    "hi": "हिन्दी"
+  },
+  "accessibility": {
+    "settings": "Accessibility Settings",
+    "textSize": "Text Size",
+    "normalText": "Normal",
+    "largeText": "Large",
+    "extraLargeText": "Extra Large",
+    "highContrast": "High Contrast",
+    "normalContrast": "Standard Colors"
+  },
+  "network": {
+    "offlineBanner": "You are offline. Cached scheme and scholarship directories remain accessible.",
+    "devModeBanner": "Local Development Mode: Live backend keys are not configured; running with the verified local knowledge base."
+  },
+  "aboutPage": {
+    "title": "About CivicAssist AI & Settings",
+    "subtitle": "Helping citizens and students discover verified government welfare schemes and scholarships.",
+    "missionTitle": "Our Objective",
+    "missionDesc": "CivicAssist AI bridges the gap between official government information and rural citizens, farmers, students, women, and senior citizens by simplifying eligibility rules, required documents, and official application steps.",
+    "privacyTitle": "Privacy & Data Minimization",
+    "privacyDesc": "We never ask for Aadhaar numbers, bank account numbers, or passwords. Uploaded circulars are validated for size and type.",
+    "helplinesTitle": "Official Public Helplines",
+    "accountTitle": "User Account (Optional)",
+    "adminLink": "Knowledge Base Admin Console"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found.",
+    "goHome": "Go Home"
+  }
+}

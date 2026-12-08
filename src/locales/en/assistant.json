@@ -1,0 +1,27 @@
+{
+  "title": "Local Language AI Assistant",
+  "subtitle": "Multi-turn assistant in Telugu, English, and Hindi with integrated PDF & image government document understanding.",
+  "privacyNote": "For your privacy, never enter Aadhaar numbers, bank details, or passwords.",
+  "placeholder": "Ask about welfare schemes, scholarships, or your uploaded notice...",
+  "welcome": "Namaskaram! I am your CivicAssist AI Assistant. Ask about welfare schemes or scholarships, or upload a government circular/PDF below to understand it and ask follow-up questions.",
+  "suggestionsTitle": "Try Asking",
+  "suggestions": [
+    "What scholarships are available?",
+    "What government welfare schemes exist for farmers?",
+    "Explain Dr. NTR Vaidya Seva and Ayushman Bharat",
+    "What documents are needed for NTR Bharosa pension?"
+  ],
+  "docUpload": {
+    "toggleBtn": "Upload Government Circular / PDF / Image",
+    "title": "Integrated Document Understanding",
+    "selectFile": "Select PDF, JPG, or PNG",
+    "pasteLabel": "Or paste document text",
+    "pastePlaceholder": "Paste government notice or guideline text here...",
+    "analyzeBtn": "Analyze Document",
+    "activeDocBadge": "Active Document Context",
+    "clearDoc": "Remove Document",
+    "askFollowupHint": "You can now ask follow-up questions about this document in the chat below!"
+  },
+  "sourcesTitle": "Official Sources",
+  "disclaimer": "Responses prioritize verified official knowledge base records and uploaded documents, and explicitly state when reliable information is unavailable."
+}

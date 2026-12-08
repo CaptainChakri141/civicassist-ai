@@ -1,0 +1,17 @@
+{
+  "title": "Centralized Knowledge Base Admin",
+  "subtitle": "Manage government schemes and scholarships, verify official sources, review citizen feedback, and monitor AI errors.",
+  "authRequired": "Sign in with an authorized reviewer or administrator account to manage records.",
+  "tabs": {
+    "knowledge": "Schemes & Scholarships",
+    "feedback": "User Feedback",
+    "aiErrors": "AI Error Monitor",
+    "audit": "Audit Logs"
+  },
+  "login": {
+    "emailLabel": "Administrator Email",
+    "passwordLabel": "Password",
+    "signInBtn": "Sign In",
+    "devPreviewBtn": "Local Dev Preview (Admin Role)"
+  }
+}

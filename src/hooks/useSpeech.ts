@@ -1,12 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import type { SupportedLanguage } from '../types/domain';
+
+interface ISpeechRecognitionResult {
+  0: { transcript: string };
+}
 
 interface ISpeechRecognitionEvent {
   results: {
-    [index: number]: {
-      [index: number]: {
-        transcript: string;
-      };
-    };
+    length: number;
+    [index: number]: ISpeechRecognitionResult;
   };
 }
 
@@ -17,139 +19,168 @@ interface ISpeechRecognition {
   onstart: () => void;
   onend: () => void;
   onresult: (event: ISpeechRecognitionEvent) => void;
-  onerror: (err: unknown) => void;
+  onerror: (err: { error?: string }) => void;
   start: () => void;
   stop: () => void;
 }
 
-// Extend Window interface for Web Speech API in TypeScript
 interface IWindow extends Window {
   SpeechRecognition?: new () => ISpeechRecognition;
   webkitSpeechRecognition?: new () => ISpeechRecognition;
+}
+
+function toSpeechLocale(lang: SupportedLanguage): string {
+  if (lang === 'te') return 'te-IN';
+  if (lang === 'hi') return 'hi-IN';
+  return 'en-IN';
 }
 
 export function useSpeech() {
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [hasSpeechSupport, setHasSpeechSupport] = useState(false);
-  
+  const [hasRecognitionSupport, setHasRecognitionSupport] = useState(false);
+  const [hasSynthesisSupport, setHasSynthesisSupport] = useState(false);
+  const [speechError, setSpeechError] = useState<string | null>(null);
+
   const recognitionRef = useRef<ISpeechRecognition | null>(null);
   const synthesisRef = useRef<SpeechSynthesis | null>(null);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-
 
   useEffect(() => {
     const win = window as IWindow;
-    const SpeechRecognition = win.SpeechRecognition || win.webkitSpeechRecognition;
-    synthesisRef.current = window.speechSynthesis;
+    const SpeechRecognitionCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
 
-    if (SpeechRecognition) {
-      setHasSpeechSupport(true);
-      const rec = new SpeechRecognition();
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.lang = 'en-US';
-
-      rec.onstart = () => {
-        setIsListening(true);
-      };
-
-      rec.onend = () => {
-        setIsListening(false);
-      };
-
-      rec.onresult = (event: ISpeechRecognitionEvent) => {
-        const resultText = event.results[0][0].transcript;
-        setTranscript(resultText);
-      };
-
-      rec.onerror = (err: unknown) => {
-        console.error('Speech recognition error:', err);
-
-        setIsListening(false);
-      };
-
-      recognitionRef.current = rec;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+      synthesisRef.current = window.speechSynthesis;
+      setHasSynthesisSupport(true);
     }
 
-    // Cleanup speech on unmount
+    if (SpeechRecognitionCtor) {
+      setHasRecognitionSupport(true);
+      try {
+        const rec = new SpeechRecognitionCtor();
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.lang = 'te-IN';
+
+        rec.onstart = () => {
+          setSpeechError(null);
+          setIsListening(true);
+        };
+
+        rec.onend = () => {
+          setIsListening(false);
+        };
+
+        rec.onresult = (event: ISpeechRecognitionEvent) => {
+          let combined = '';
+          for (let i = 0; i < event.results.length; i += 1) {
+            combined += event.results[i]?.[0]?.transcript ?? '';
+          }
+          setTranscript(combined.trim());
+        };
+
+        rec.onerror = (err) => {
+          setIsListening(false);
+          if (err?.error === 'not-allowed') {
+            setSpeechError('MIC_PERMISSION_DENIED');
+          } else {
+            setSpeechError('SPEECH_FAILED');
+          }
+        };
+
+        recognitionRef.current = rec;
+      } catch {
+        setHasRecognitionSupport(false);
+      }
+    }
+
     return () => {
-      if (synthesisRef.current) {
-        synthesisRef.current.cancel();
+      try {
+        synthesisRef.current?.cancel();
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore cleanup errors
       }
     };
   }, []);
 
-  const startListening = (lang: string = 'en') => {
+  const startListening = useCallback((lang: SupportedLanguage = 'te') => {
     if (!recognitionRef.current) return;
     try {
-      if (lang === 'es') recognitionRef.current.lang = 'es-ES';
-      else if (lang === 'fr') recognitionRef.current.lang = 'fr-FR';
-      else if (lang === 'hi') recognitionRef.current.lang = 'hi-IN';
-      else recognitionRef.current.lang = 'en-US';
-
+      setSpeechError(null);
       setTranscript('');
+      recognitionRef.current.lang = toSpeechLocale(lang);
       recognitionRef.current.start();
-    } catch (e) {
-      console.warn('Speech recognition start issue:', e);
+    } catch {
+      setIsListening(false);
+      setSpeechError('SPEECH_FAILED');
     }
-  };
+  }, []);
 
-  const stopListening = () => {
+  const stopListening = useCallback(() => {
     if (!recognitionRef.current) return;
     try {
       recognitionRef.current.stop();
-    } catch (e) {
-      console.warn('Speech recognition stop issue:', e);
+    } catch {
+      setIsListening(false);
     }
-  };
+  }, []);
 
-  const speakText = (text: string, lang: string = 'en') => {
-    if (!synthesisRef.current) return;
+  const clearTranscript = useCallback(() => {
+    setTranscript('');
+  }, []);
 
-    // Clear previous speech first
+  const speakText = useCallback((text: string, lang: SupportedLanguage = 'te') => {
+    if (!synthesisRef.current || typeof SpeechSynthesisUtterance === 'undefined') return;
+
     synthesisRef.current.cancel();
 
-    // Remove markdown elements for cleaner reading
     const cleanText = text
-      .replace(/[*#_`~-]/g, '') // remove markdown characters
-      .replace(/\[\s?\]/g, '')  // remove empty checkboxes
-      .replace(/\[x\]/g, 'checked')
+      .replace(/[*#_`~]/g, '')
+      .replace(/\[[^\]]*\]\([^)]*\)/g, '')
       .trim();
 
     if (!cleanText) return;
 
+    const locale = toSpeechLocale(lang);
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    
-    // Attempt to match voice language
-    if (lang === 'es') utterance.lang = 'es-ES';
-    else if (lang === 'fr') utterance.lang = 'fr-FR';
-    else if (lang === 'hi') utterance.lang = 'hi-IN';
-    else utterance.lang = 'en-US';
+    utterance.lang = locale;
+    utterance.rate = 0.95;
+
+    const voices = synthesisRef.current.getVoices?.() ?? [];
+    const matchedVoice = voices.find((v) =>
+      v.lang.toLowerCase().startsWith(lang)
+    );
+    if (matchedVoice) {
+      utterance.voice = matchedVoice;
+    }
 
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
 
-    utteranceRef.current = utterance;
     synthesisRef.current.speak(utterance);
-  };
+  }, []);
 
-  const stopSpeaking = () => {
+  const stopSpeaking = useCallback(() => {
     if (!synthesisRef.current) return;
     synthesisRef.current.cancel();
     setIsSpeaking(false);
-  };
+  }, []);
 
   return {
     isListening,
     transcript,
+    setTranscript,
+    clearTranscript,
     isSpeaking,
-    hasSpeechSupport,
+    hasRecognitionSupport,
+    hasSynthesisSupport,
+    speechError,
     startListening,
     stopListening,
     speakText,
-    stopSpeaking
+    stopSpeaking,
   };
 }

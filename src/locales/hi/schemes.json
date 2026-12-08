@@ -1,0 +1,110 @@
+{
+  "title": "सरकारी और कल्याण योजनाएं",
+  "subtitle": "8 प्रमुख क्षेत्रों की सत्यापित केंद्रीय और आंध्र प्रदेश सरकारी योजनाएं: कृषि, शिक्षा, आवास, स्वास्थ्य, पेंशन, महिला एवं बाल विकास, रोजगार और वित्तीय समावेशन।",
+  "disclaimer": "सूचना: स्वचालित पात्रता परिणाम केवल मार्गदर्शन हैं; अंतिम निर्णय संबंधित सरकारी विभाग द्वारा लिया जाता है।",
+  "searchPlaceholder": "योजना का नाम या अपनी आवश्यकता लिखें (जैसे किसान, छात्रवृत्ति, स्वास्थ्य, पेंशन, मुद्रा)...",
+  "filters": {
+    "allCategories": "सभी 8 क्षेत्र",
+    "govLevelAll": "केंद्र और राज्य",
+    "central": "केंद्र सरकार",
+    "state": "राज्य सरकार (AP)",
+    "joint": "संयुक्त",
+    "beneficiaryAll": "सभी लाभार्थी",
+    "benefitTypeAll": "सभी लाभ प्रकार",
+    "appStatusAll": "सभी आवेदन स्थिति",
+    "stateAll": "अखिल भारतीय एवं AP"
+  },
+  "categories": {
+    "farmers_agriculture": "किसान कल्याण एवं कृषि",
+    "education_students": "शिक्षा एवं छात्र सहायता",
+    "housing_household": "आवास एवं घरेलू सहायता",
+    "healthcare_medical": "स्वास्थ्य एवं चिकित्सा बीमा",
+    "senior_social_security": "वरिष्ठ नागरिक एवं पेंशन",
+    "women_child": "महिला एवं बाल कल्याण",
+    "employment_skills": "रोजगार एवं कौशल विकास",
+    "financial_inclusion": "वित्तीय समावेशन एवं स्व-रोजगार"
+  },
+  "benefitTypes": {
+    "direct_cash_assistance": "प्रत्यक्ष नकद सहायता",
+    "scholarship": "छात्रवृत्ति",
+    "fee_reimbursement": "शुल्क प्रतिपूर्ति",
+    "pension": "पेंशन",
+    "insurance": "बीमा सुरक्षा",
+    "subsidy": "सब्सिडी",
+    "institutional_loan": "बैंक ऋण (वापस चुकाने योग्य)",
+    "employment_guarantee": "मजदूरी रोजगार गारंटी",
+    "in_kind_benefit": "राशन / सामग्री / सेवा",
+    "skill_training": "कौशल प्रशिक्षण",
+    "savings_scheme": "बचत खाता योजना"
+  },
+  "appStatuses": {
+    "ongoing": "निरंतर पंजीकरण",
+    "application_window_open": "आवेदन खुले हैं",
+    "application_window_closed": "आवेदन बंद",
+    "seasonal_application": "मौसमी चक्र",
+    "institution_based": "संस्थान के माध्यम से",
+    "offline_registration": "ऑफलाइन पंजीकरण",
+    "to_be_announced": "जल्द घोषित होगा",
+    "not_applicable": "लागू नहीं",
+    "requires_confirmation": "पोर्टल पर जांचें"
+  },
+  "profile": {
+    "toggleBtn": "व्यक्तिगत सुझाव और पात्रता जांच",
+    "title": "अपनी परिस्थितियों के अनुसार पात्रता जांचें (वैकल्पिक)",
+    "privacyNote": "आधार या बैंक विवरण की आवश्यकता नहीं है।",
+    "state": "राज्य",
+    "district": "जिला",
+    "age": "आयु",
+    "occupation": "व्यवसाय",
+    "income": "वार्षिक पारिवारिक आय (₹)",
+    "gender": "लिंग",
+    "riceCard": "राइस / बीपीएल राशन कार्ड है",
+    "landholding": "कृषि भूमि उपलब्ध है",
+    "evaluateBtn": "पात्रता जांचें"
+  },
+  "outcomes": {
+    "potentially_eligible": "संभावित रूप से पात्र",
+    "potentially_not_eligible": "संभावित रूप से अपात्र",
+    "more_info_required": "अधिक जानकारी आवश्यक",
+    "satisfied": "पूरी हुई शर्तें",
+    "unsatisfied": "अपूर्ण शर्तें",
+    "missing": "अनुपलब्ध जानकारी"
+  },
+  "compare": {
+    "title": "योजना तुलना",
+    "addBtn": "तुलना में जोड़ें",
+    "addedBtn": "तुलना में जोड़ा गया",
+    "viewCompareBtn": "चयनित तुलना करें ({{count}})",
+    "clearCompare": "तुलना हटाएं",
+    "needTwo": "तुलना करने के लिए कम से कम 2 योजनाएं चुनें।"
+  },
+  "fields": {
+    "department": "जिम्मेदार विभाग",
+    "govLevel": "सरकारी स्तर",
+    "beneficiaries": "लक्षित लाभार्थी",
+    "benefits": "लाभ",
+    "benefitType": "लाभ श्रेणी",
+    "eligibility": "पात्रता शर्तें",
+    "exclusions": "प्रमुख अपवर्जन",
+    "income": "आय सीमा",
+    "documents": "आवश्यक दस्तावेज़",
+    "procedure": "आवेदन प्रक्रिया",
+    "deadline": "अंतिम तिथि",
+    "appStatus": "आवेदन स्थिति",
+    "noDeadline": "निरंतर / आधिकारिक पोर्टल पर सत्यापित करें",
+    "portal": "आधिकारिक आवेदन पोर्टल",
+    "guidelines": "आधिकारिक दिशानिर्देश",
+    "tracking": "आवेदन / लाभार्थी स्थिति",
+    "sources": "अतिरिक्त आधिकारिक संदर्भ",
+    "offlineApply": "ऑफलाइन / स्थानीय पंजीकरण",
+    "helpline": "आधिकारिक हेल्पलाइन",
+    "verifiedAt": "अंतिम सत्यापन तिथि",
+    "status": "सत्यापन स्थिति"
+  },
+  "feedback": {
+    "title": "प्रतिक्रिया दें या पुरानी जानकारी की रिपोर्ट करें",
+    "placeholder": "यदि लिंक काम नहीं कर रहा या नियम बदल गए हैं तो लिखें...",
+    "submit": "प्रतिक्रिया भेजें",
+    "thanks": "धन्यवाद! आपकी प्रतिक्रिया दर्ज की गई।"
+  }
+}

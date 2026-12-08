@@ -1,0 +1,37 @@
+{
+  "title": "Educational Assistance & Scholarships",
+  "subtitle": "Discover verified school, intermediate, diploma, undergraduate, postgraduate, and professional scholarships and fee reimbursement schemes.",
+  "disclaimer": "Important: Marking documents as prepared is for your checklist only and does not represent official document validation. Always submit through the official portal.",
+  "searchPlaceholder": "Search scholarships by name, level, or course...",
+  "allCategories": "All Education Categories",
+  "categories": {
+    "school_scholarship": "School Scholarships",
+    "intermediate_scholarship": "Intermediate",
+    "diploma_scholarship": "Diploma",
+    "undergraduate_scholarship": "Undergraduate (UG)",
+    "postgraduate_scholarship": "Postgraduate (PG)",
+    "professional_course": "Professional Courses",
+    "merit_assistance": "Merit-Based Assistance",
+    "need_based_assistance": "Need-Based Assistance",
+    "fee_reimbursement": "Government Fee Reimbursement",
+    "other_education": "Other Education Support"
+  },
+  "studentProfile": {
+    "title": "Student Profile & Scholarship Eligibility Checker",
+    "state": "State",
+    "district": "District",
+    "level": "Education Level",
+    "course": "Course (e.g., B.Tech, Diploma, B.Sc)",
+    "year": "Academic Year",
+    "institutionType": "Institution Type",
+    "income": "Annual Household Income (₹)",
+    "percentage": "Previous Exam Percentage (%)",
+    "gender": "Gender",
+    "checkBtn": "Check Matching Scholarships"
+  },
+  "checklist": {
+    "title": "Required Document Checklist",
+    "note": "Check off documents as you gather them. Marking an item does not mean official verification.",
+    "deadlineUnconfirmed": "Deadline requires verification on the official portal."
+  }
+}

@@ -1,62 +1,65 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
-
-
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import App from '../App';
+import i18n from '../lib/i18n';
 
-// Mock Web Speech APIs to avoid errors in JSDOM environment
-Object.defineProperty(window, 'speechSynthesis', {
-  value: {
-    speak: vi.fn(),
-    cancel: vi.fn(),
-    getVoices: vi.fn().mockReturnValue([])
-  },
-  writable: true
-});
-
-Object.defineProperty(window, 'SpeechRecognition', {
-  value: vi.fn(),
-  writable: true
-});
-
-Object.defineProperty(window, 'webkitSpeechRecognition', {
-  value: vi.fn(),
-  writable: true
-});
-
-describe('App Component Mounting Test', () => {
-  it('should render the header and hero banner successfully', () => {
-    render(<App />);
-    
-    // Check that the header title 'CivicAssist AI' renders
-    expect(screen.getByText('CivicAssist AI', { selector: 'h1' })).toBeInTheDocument();
-    
-    // Check that the banner title renders
-    expect(screen.getByText('Official Citizen Services AI Platform')).toBeInTheDocument();
-    
-    // Check that the chat view renders (as it is the default tab)
-    expect(screen.getByText('AI Civic Companion', { selector: 'h2' })).toBeInTheDocument();
+describe('CivicAssist AI V2.0 Minimal 3-Service UI & Navigation', () => {
+  beforeEach(async () => {
+    localStorage.clear();
+    window.location.hash = '#/';
+    await i18n.changeLanguage('te');
   });
 
-  it('should switch tabs successfully when navigation buttons are clicked', () => {
+  it('renders Telugu homepage with ONLY 3 primary service cards', async () => {
     render(<App />);
-    
-    // Find the navigation links by role
-    const servicesTabButton = screen.getByRole('button', { name: /Services & Eligibility/i });
-    const reportTabButton = screen.getByRole('button', { name: /Report Public Issue/i });
-    const simplifierTabButton = screen.getByRole('button', { name: /Policy Simplifier/i });
+    expect(await screen.findByText('నమస్కారం! మీకు ఏ సహాయం కావాలి?')).toBeInTheDocument();
 
-    // Switch to Services tab
-    fireEvent.click(servicesTabButton);
-    expect(screen.getByPlaceholderText('Search government services...')).toBeInTheDocument();
+    const primarySection = screen
+      .getByRole('heading', { name: 'ప్రధాన సేవలు' })
+      .closest('section')!;
+    const cards = within(primarySection).getAllByRole('button');
+    expect(cards).toHaveLength(3);
 
-    // Switch to Report tab
-    fireEvent.click(reportTabButton);
-    expect(screen.getByText('Report a Public Issue', { selector: 'h2' })).toBeInTheDocument();
+    expect(within(primarySection).getByRole('heading', { name: 'ప్రభుత్వ & సంక్షేమ పథకాలు' })).toBeInTheDocument();
+    expect(within(primarySection).getByRole('heading', { name: 'విద్యా సహాయం' })).toBeInTheDocument();
+    expect(within(primarySection).getByRole('heading', { name: 'స్థానిక భాషా AI సహాయకుడు' })).toBeInTheDocument();
+  });
 
-    // Switch to Policy tab
-    fireEvent.click(simplifierTabButton);
-    expect(screen.getByText('Policy Legalese Simplifier', { selector: 'h2' })).toBeInTheDocument();
+  it('switches across Telugu, English, and Hindi via the language dropdown', async () => {
+    render(<App />);
+    const langSelect = screen.getByLabelText('భాష');
+
+    fireEvent.change(langSelect, { target: { value: 'en' } });
+    await waitFor(() => {
+      expect(screen.getByText('Welcome to CivicAssist AI')).toBeInTheDocument();
+    });
+
+    fireEvent.change(langSelect, { target: { value: 'hi' } });
+    await waitFor(() => {
+      expect(screen.getByText('सिविकअसिस्ट AI में आपका स्वागत है')).toBeInTheDocument();
+    });
+  });
+
+  it('navigates cleanly to Welfare Schemes, Education, and AI Assistant', async () => {
+    render(<App />);
+
+    const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
+
+    fireEvent.click(within(primaryNav).getByRole('link', { name: 'ప్రభుత్వ పథకాలు' }));
+    expect(await screen.findByText('పి.ఎం. కిసాన్ సమ్మాన్ నిధి', {}, { timeout: 5000 })).toBeInTheDocument();
+
+    fireEvent.click(within(primaryNav).getByRole('link', { name: 'విద్యా సహాయం' }));
+    expect(
+      await screen.findByText(
+        'ఆంధ్రప్రదేశ్ పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ – RTF (ట్యూషన్ ఫీజు రీయింబర్స్‌మెంట్)',
+        {},
+        { timeout: 5000 }
+      )
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(primaryNav).getByRole('link', { name: 'AI సహాయకుడు' }));
+    expect(
+      await screen.findByText('ప్రభుత్వ పత్రం అప్‌లోడ్ చేయండి (PDF / JPG / PNG)', {}, { timeout: 5000 })
+    ).toBeInTheDocument();
   });
 });
-
